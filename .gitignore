@@ -2,3 +2,4 @@
 /.idea/
 /apache-tomcat-9.0.112/
 /.smarttomcat/
+.DS_Store

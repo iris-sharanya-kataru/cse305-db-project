@@ -6,6 +6,9 @@
 
 <web-app>
   <display-name>Archetype Created Web Application</display-name>
+  <listener>
+    <listener-class>listener.AppListener</listener-class>
+  </listener>
   <servlet>
   	<servlet-name>GetCustomersController</servlet-name>
   	<display-name>GetCustomersController</display-name>
