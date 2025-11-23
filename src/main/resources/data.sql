@@ -1,0 +1,670 @@
+-- AIRLINES
+INSERT INTO
+    Airline (Id, Name)
+VALUES
+    ('AB', 'Air Berlin');
+
+INSERT INTO
+    Airline (Id, Name)
+VALUES
+    ('AJ', 'Air Japan');
+
+INSERT INTO
+    Airline (Id, Name)
+VALUES
+    ('AM', 'Air Madagascar');
+
+INSERT INTO
+    Airline (Id, Name)
+VALUES
+    ('AA', 'American Airlines');
+
+INSERT INTO
+    Airline (Id, Name)
+VALUES
+    ('BA', 'British Airways');
+
+INSERT INTO
+    Airline (Id, Name)
+VALUES
+    ('DL', 'Delta Airlines');
+
+INSERT INTO
+    Airline (Id, Name)
+VALUES
+    ('JB', 'JetBlue Airways');
+
+INSERT INTO
+    Airline (Id, Name)
+VALUES
+    ('LH', 'Lufthansa');
+
+INSERT INTO
+    Airline (Id, Name)
+VALUES
+    ('SW', 'Southwest Airlines');
+
+INSERT INTO
+    Airline (Id, Name)
+VALUES
+    ('UA', 'United Airlines');
+
+-- AIRPORTS
+INSERT INTO
+    Airport (Id, Name, City, Country)
+VALUES
+    ('TXL', 'Berlin Tegel', 'Berlin', 'Germany');
+
+INSERT INTO
+    Airport (Id, Name, City, Country)
+VALUES
+    (
+        'ORD',
+        'Chicago O''Hare International',
+        'Chicago',
+        'Illinois'
+    );
+
+INSERT INTO
+    Airport (Id, Name, City, Country)
+VALUES
+    (
+        'ATL',
+        'Hartsfield-Jackson Atlanta Int',
+        'Atlanta',
+        'United States of America'
+    );
+
+INSERT INTO
+    Airport (Id, Name, City, Country)
+VALUES
+    (
+        'TNR',
+        'Ivato International',
+        'Antananarivo',
+        'Madagascar'
+    );
+
+INSERT INTO
+    Airport (Id, Name, City, Country)
+VALUES
+    (
+        'JFK',
+        'John F. Kennedy International',
+        'New York',
+        'United States of America'
+    );
+
+INSERT INTO
+    Airport (Id, Name, City, Country)
+VALUES
+    (
+        'LGA',
+        'LaGuardia',
+        'New York',
+        'United States of America'
+    );
+
+INSERT INTO
+    Airport (Id, Name, City, Country)
+VALUES
+    (
+        'BOS',
+        'Logan International',
+        'Boston',
+        'United States of America'
+    );
+
+INSERT INTO
+    Airport (Id, Name, City, Country)
+VALUES
+    (
+        'LHR',
+        'London Heathrow',
+        'London',
+        'United Kingdom'
+    );
+
+INSERT INTO
+    Airport (Id, Name, City, Country)
+VALUES
+    (
+        'LAX',
+        'Los Angeles International',
+        'Los Angeles',
+        'United States of America'
+    );
+
+INSERT INTO
+    Airport (Id, Name, City, Country)
+VALUES
+    (
+        'SFO',
+        'San Francisco International',
+        'San Francisco',
+        'United States of America'
+    );
+
+INSERT INTO
+    Airport (Id, Name, City, Country)
+VALUES
+    ('HND', 'Tokyo International', 'Tokyo', 'Japan');
+
+-- ADVANCE PURCHASE DISCOUNTS
+-- Sample advance purchase discounts for airlines (not in demo data, but needed for schema)
+INSERT INTO
+    AdvPurchaseDiscount (AirlineID, Days, DiscountRate)
+VALUES
+    ('AA', 7, 5.00);
+
+INSERT INTO
+    AdvPurchaseDiscount (AirlineID, Days, DiscountRate)
+VALUES
+    ('AA', 14, 10.00);
+
+INSERT INTO
+    AdvPurchaseDiscount (AirlineID, Days, DiscountRate)
+VALUES
+    ('AA', 21, 15.00);
+
+INSERT INTO
+    AdvPurchaseDiscount (AirlineID, Days, DiscountRate)
+VALUES
+    ('JB', 7, 5.00);
+
+INSERT INTO
+    AdvPurchaseDiscount (AirlineID, Days, DiscountRate)
+VALUES
+    ('JB', 14, 12.00);
+
+INSERT INTO
+    AdvPurchaseDiscount (AirlineID, Days, DiscountRate)
+VALUES
+    ('AM', 7, 8.00);
+
+-- FLIGHTS
+INSERT INTO
+    Flight (
+        AirlineID,
+        FlightNo,
+        NoOfSeats,
+        DaysOperating,
+        MinLengthOfStay,
+        MaxLengthOfStay
+    )
+VALUES
+    ('AA', 111, 100, '1010100', 0, 30);
+
+INSERT INTO
+    Flight (
+        AirlineID,
+        FlightNo,
+        NoOfSeats,
+        DaysOperating,
+        MinLengthOfStay,
+        MaxLengthOfStay
+    )
+VALUES
+    ('JB', 111, 150, '1111111', 0, 60);
+
+INSERT INTO
+    Flight (
+        AirlineID,
+        FlightNo,
+        NoOfSeats,
+        DaysOperating,
+        MinLengthOfStay,
+        MaxLengthOfStay
+    )
+VALUES
+    ('AM', 1337, 33, '0000001', 0, 90);
+
+-- LEGS (Flight Segments with Stops)
+INSERT INTO
+    Leg (
+        AirlineID,
+        FlightNo,
+        LegNo,
+        DepAirportID,
+        ArrAirportID,
+        DepTime,
+        ArrTime
+    )
+VALUES
+    (
+        'AA',
+        111,
+        1,
+        'LGA',
+        'LAX',
+        '2011-01-05 11:00:00',
+        '2011-01-05 17:00:00'
+    );
+
+INSERT INTO
+    Leg (
+        AirlineID,
+        FlightNo,
+        LegNo,
+        DepAirportID,
+        ArrAirportID,
+        DepTime,
+        ArrTime
+    )
+VALUES
+    (
+        'AA',
+        111,
+        2,
+        'LAX',
+        'HND',
+        '2011-01-05 19:00:00',
+        '2011-01-06 07:30:00'
+    );
+
+-- Note: The third stop appears to be the final destination (Tokyo), no further leg
+INSERT INTO
+    Leg (
+        AirlineID,
+        FlightNo,
+        LegNo,
+        DepAirportID,
+        ArrAirportID,
+        DepTime,
+        ArrTime
+    )
+VALUES
+    (
+        'JB',
+        111,
+        1,
+        'SFO',
+        'BOS',
+        '2011-01-10 14:00:00',
+        '2011-01-10 19:30:00'
+    );
+
+INSERT INTO
+    Leg (
+        AirlineID,
+        FlightNo,
+        LegNo,
+        DepAirportID,
+        ArrAirportID,
+        DepTime,
+        ArrTime
+    )
+VALUES
+    (
+        'JB',
+        111,
+        2,
+        'BOS',
+        'LHR',
+        '2011-01-10 22:30:00',
+        '2011-01-11 05:00:00'
+    );
+
+-- Note: The third stop appears to be the final destination (London), no further leg
+INSERT INTO
+    Leg (
+        AirlineID,
+        FlightNo,
+        LegNo,
+        DepAirportID,
+        ArrAirportID,
+        DepTime,
+        ArrTime
+    )
+VALUES
+    (
+        'AM',
+        1337,
+        1,
+        'JFK',
+        'TNR',
+        '2011-01-13 07:00:00',
+        '2011-01-14 03:00:00'
+    );
+
+-- Note: The second stop is the final destination, deptTime seems incorrect in demo data
+-- FARES
+-- American Airlines Flight 111 Fares
+INSERT INTO
+    Fare (AirlineID, FlightNo, FareType, Class, Fare)
+VALUES
+    ('AA', 111, 'one-way', 'Economy', 600.00);
+
+INSERT INTO
+    Fare (AirlineID, FlightNo, FareType, Class, Fare)
+VALUES
+    ('AA', 111, 'one-way', 'First', 1500.00);
+
+INSERT INTO
+    Fare (AirlineID, FlightNo, FareType, Class, Fare)
+VALUES
+    ('AA', 111, 'roundtrip', 'Economy', 1000.00);
+
+INSERT INTO
+    Fare (AirlineID, FlightNo, FareType, Class, Fare)
+VALUES
+    ('AA', 111, 'hidden', 'Economy', 400.00);
+
+-- JetBlue Airways Flight 111 Fares
+INSERT INTO
+    Fare (AirlineID, FlightNo, FareType, Class, Fare)
+VALUES
+    ('JB', 111, 'one-way', 'Economy', 300.00);
+
+INSERT INTO
+    Fare (AirlineID, FlightNo, FareType, Class, Fare)
+VALUES
+    ('JB', 111, 'one-way', 'First', 455.00);
+
+INSERT INTO
+    Fare (AirlineID, FlightNo, FareType, Class, Fare)
+VALUES
+    ('JB', 111, 'roundtrip', 'First', 800.00);
+
+INSERT INTO
+    Fare (AirlineID, FlightNo, FareType, Class, Fare)
+VALUES
+    ('JB', 111, 'hidden', 'First', 350.00);
+
+-- Air Madagascar Flight 1337 Fares
+INSERT INTO
+    Fare (AirlineID, FlightNo, FareType, Class, Fare)
+VALUES
+    ('AM', 1337, 'one-way', 'First', 3030.00);
+
+INSERT INTO
+    Fare (AirlineID, FlightNo, FareType, Class, Fare)
+VALUES
+    ('AM', 1337, 'one-way', 'Economy', 1500.00);
+
+INSERT INTO
+    Fare (AirlineID, FlightNo, FareType, Class, Fare)
+VALUES
+    ('AM', 1337, 'hidden', 'First', 2500.00);
+
+-- PERSONS
+INSERT INTO
+    Person (
+        Id,
+        FirstName,
+        LastName,
+        Address,
+        City,
+        State,
+        ZipCode
+    )
+VALUES
+    (
+        1,
+        'Jane',
+        'Smith',
+        '100 Nicolls Rd',
+        'Stony Brook',
+        'New York',
+        11790
+    );
+
+INSERT INTO
+    Person (
+        Id,
+        FirstName,
+        LastName,
+        Address,
+        City,
+        State,
+        ZipCode
+    )
+VALUES
+    (
+        2,
+        'John',
+        'Doe',
+        '123 N Fake Street',
+        'New York',
+        'New York',
+        10001
+    );
+
+INSERT INTO
+    Person (
+        Id,
+        FirstName,
+        LastName,
+        Address,
+        City,
+        State,
+        ZipCode
+    )
+VALUES
+    (
+        3,
+        'Rick',
+        'Astley',
+        '1337 Internet Lane',
+        'Los Angeles',
+        'California',
+        90001
+    );
+
+-- CUSTOMERS
+INSERT INTO
+    Customer (
+        Id,
+        AccountNo,
+        CreditCardNo,
+        Email,
+        CreationDate,
+        Rating
+    )
+VALUES
+    (
+        1,
+        1001,
+        '1234567890123456',
+        'awesomejane@ftw.com',
+        '2010-01-01 00:00:00',
+        8
+    );
+
+INSERT INTO
+    Customer (
+        Id,
+        AccountNo,
+        CreditCardNo,
+        Email,
+        CreationDate,
+        Rating
+    )
+VALUES
+    (
+        2,
+        1002,
+        '2345678901234567',
+        'jdoe@woot.com',
+        '2010-06-15 00:00:00',
+        7
+    );
+
+INSERT INTO
+    Customer (
+        Id,
+        AccountNo,
+        CreditCardNo,
+        Email,
+        CreationDate,
+        Rating
+    )
+VALUES
+    (
+        3,
+        1003,
+        '3456789012345678',
+        'rickroller@rolld.com',
+        '2010-12-01 00:00:00',
+        9
+    );
+
+-- CUSTOMER PREFERENCES
+INSERT INTO
+    CustomerPreferences (AccountNo, Preference)
+VALUES
+    (1001, 'Window Seat');
+
+INSERT INTO
+    CustomerPreferences (AccountNo, Preference)
+VALUES
+    (1002, 'Aisle Seat');
+
+INSERT INTO
+    CustomerPreferences (AccountNo, Preference)
+VALUES
+    (1003, 'Extra Legroom');
+
+-- PASSENGERS
+INSERT INTO
+    Passenger (Id, AccountNo)
+VALUES
+    (1, 1001);
+
+INSERT INTO
+    Passenger (Id, AccountNo)
+VALUES
+    (2, 1002);
+
+INSERT INTO
+    Passenger (Id, AccountNo)
+VALUES
+    (3, 1003);
+
+--  RESERVATIONS
+-- Reservation 111 - John Doe (2 legs on AA Flight 111)
+-- TotalFare: $1200.00, BookingFee: $109.09 (approximately 10%)
+INSERT INTO
+    Reservation (
+        ResrNo,
+        ResrDate,
+        BookingFee,
+        TotalFare,
+        RepSSN,
+        AccountNo
+    )
+VALUES
+    (
+        111,
+        '2011-01-01 10:00:00',
+        109.09,
+        1200.00,
+        NULL,
+        1002
+    );
+
+-- Reservation 222 - Jane Smith (1 leg on JB Flight 111)
+-- TotalFare: $500.00, BookingFee: $45.45 (approximately 10%)
+INSERT INTO
+    Reservation (
+        ResrNo,
+        ResrDate,
+        BookingFee,
+        TotalFare,
+        RepSSN,
+        AccountNo
+    )
+VALUES
+    (
+        222,
+        '2011-01-02 14:30:00',
+        45.45,
+        500.00,
+        NULL,
+        1001
+    );
+
+-- Reservation 333 - Rick Astley (1 leg on AM Flight 1337)
+-- TotalFare: $3333.33, BookingFee: $303.03 (approximately 10%)
+INSERT INTO
+    Reservation (
+        ResrNo,
+        ResrDate,
+        BookingFee,
+        TotalFare,
+        RepSSN,
+        AccountNo
+    )
+VALUES
+    (
+        333,
+        '2011-01-03 09:15:00',
+        303.03,
+        3333.33,
+        NULL,
+        1003
+    );
+
+-- INCLUDES (Reservation to Leg mapping)
+-- John Doe's reservation includes legs 1 and 2 of AA Flight 111
+INSERT INTO
+    Includes (ResrNo, AirlineID, FlightNo, LegNo, Date)
+VALUES
+    (111, 'AA', 111, 1, '2011-01-05');
+
+INSERT INTO
+    Includes (ResrNo, AirlineID, FlightNo, LegNo, Date)
+VALUES
+    (111, 'AA', 111, 2, '2011-01-05');
+
+-- Jane Smith's reservation includes leg 2 of JB Flight 111
+-- deptDate from demo: 2011-01-14 22:30:00 (but this seems like time, date is 2011-01-10)
+INSERT INTO
+    Includes (ResrNo, AirlineID, FlightNo, LegNo, Date)
+VALUES
+    (222, 'JB', 111, 2, '2011-01-10');
+
+-- Rick Astley's reservation includes leg 1 of AM Flight 1337
+INSERT INTO
+    Includes (ResrNo, AirlineID, FlightNo, LegNo, Date)
+VALUES
+    (333, 'AM', 1337, 1, '2011-01-13');
+
+-- RESERVATION PASSENGERS (Seat assignments)
+-- John Doe on Reservation 111
+INSERT INTO
+    ReservationPassenger (ResrNo, Id, AccountNo, SeatNo, Class, Meal)
+VALUES
+    (111, 2, 1002, '33F', 'Economy', 'Chips');
+
+-- Jane Smith on Reservation 222
+INSERT INTO
+    ReservationPassenger (ResrNo, Id, AccountNo, SeatNo, Class, Meal)
+VALUES
+    (222, 1, 1001, '13A', 'First', 'Fish and Chips');
+
+-- Rick Astley on Reservation 333
+INSERT INTO
+    ReservationPassenger (ResrNo, Id, AccountNo, SeatNo, Class, Meal)
+VALUES
+    (333, 3, 1003, '1A', 'First', 'Sushi');
+
+-- AUCTIONS
+INSERT INTO
+    Auctions (
+        AccountNo,
+        AirlineID,
+        FlightNo,
+        Class,
+        Date,
+        NYOP
+    )
+VALUES
+    (
+        1002,
+        'AA',
+        111,
+        'Economy',
+        '2011-01-05 00:00:00',
+        400.00
+    );

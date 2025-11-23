@@ -31,6 +31,16 @@ public class DBConnection {
             stmt.executeUpdate(sql);
             System.out.println("Database '" + DB_NAME + "' checked/created successfully.");
             
+            // check if tables exist, if not initialize
+            conn.close();
+            conn = getConnection();
+            if (!tablesExist(conn)) {
+                System.out.println("Database empty, initializing schema and data...");
+                runSqlScript(conn, "schema.sql");
+                runSqlScript(conn, "data.sql");
+                System.out.println("Database initialized successfully.");
+            }
+
         } catch (SQLException ex) {
             System.err.println("Error during setup: " + ex.getMessage());
             System.err.println("Make sure your local MySQL root password is 'root'.");
@@ -43,6 +53,40 @@ public class DBConnection {
             } catch (SQLException ex) {
                 ex.printStackTrace();
             }
+        }
+    }
+
+    private static boolean tablesExist(Connection conn) throws SQLException {
+        java.sql.DatabaseMetaData meta = conn.getMetaData();
+        java.sql.ResultSet res = meta.getTables(null, null, "Airline", new String[] {"TABLE"});
+        return res.next();
+    }
+
+    private static void runSqlScript(Connection conn, String resourceName) {
+        try (java.io.InputStream is = DBConnection.class.getClassLoader().getResourceAsStream(resourceName);
+             java.util.Scanner scanner = new java.util.Scanner(is, "UTF-8")) {
+            
+            if (is == null) {
+                System.err.println("Could not find resource: " + resourceName);
+                return;
+            }
+
+            scanner.useDelimiter(";");
+            Statement stmt = conn.createStatement();
+            while (scanner.hasNext()) {
+                String sql = scanner.next().trim();
+                if (!sql.isEmpty()) {
+                    try {
+                        stmt.execute(sql);
+                    } catch (SQLException e) {
+                        System.err.println("Error executing statement: " + sql);
+                        e.printStackTrace();
+                    }
+                }
+            }
+            stmt.close();
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 
