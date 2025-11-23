@@ -383,17 +383,21 @@ public class BookReservationDao {
             String trip1Date = convertDateFormat(bookRes.getTrip1Date());
             String trip2Date = convertDateFormat(bookRes.getTrip2Date());
 
-            // Insert into Reservation (NOW includes ResrNo manually)
+            // Insert into Reservation
             String insertReservationSql =
                     "INSERT INTO Reservation (ResrNo, ResrDate, BookingFee, TotalFare, RepSSN, AccountNo) " +
                             "VALUES (?, ?, ?, ?, ?, ?)";
 
             insertReservationStmt = conn.prepareStatement(insertReservationSql);
+            // ResrNo
             insertReservationStmt.setInt(1, resrNo);
+            // ResrDate
             insertReservationStmt.setString(2, resrDate);
+            // BookingFee
             insertReservationStmt.setDouble(3, bookingFee);
+            // TotalFare
             insertReservationStmt.setDouble(4, totalFare);
-
+            // RepSSN (nullable)
             Integer repValue = null;
             if (bookRes.getRepSSN() != null && !bookRes.getRepSSN().isEmpty()) {
                 try {
@@ -410,11 +414,12 @@ public class BookReservationDao {
             }
 
             if (repValue != null) {
-                insertReservationStmt.setInt(4, repValue);
+                insertReservationStmt.setInt(5, repValue);
             } else {
-                insertReservationStmt.setNull(4, java.sql.Types.INTEGER);
+                insertReservationStmt.setNull(5, java.sql.Types.INTEGER);
             }
 
+            // AccountNo
             insertReservationStmt.setInt(6, accountNo);
 
             // Execute reservation insert
