@@ -172,3 +172,13 @@ CREATE TABLE Auctions (
     FOREIGN KEY (AirlineID, FlightNo) REFERENCES Flight(AirlineID, FlightNo),
     CHECK (NYOP > 0)
 );
+
+CREATE TABLE Login (
+    Username VARCHAR(50),
+    Password VARCHAR(50) NOT NULL,
+    Role VARCHAR(30) NOT NULL,
+    PRIMARY KEY (Username),
+    CHECK (
+        Role IN ('manager', 'customerRepresentative', 'customer')
+    )
+);

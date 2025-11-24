@@ -668,3 +668,19 @@ VALUES
         '2011-01-05 00:00:00',
         400.00
     );
+
+-- LOGIN DATA
+INSERT INTO
+    Login (Username, Password, Role)
+VALUES
+    ('manager@test.com', '123', 'manager');
+
+INSERT INTO
+    Login (Username, Password, Role)
+VALUES
+    ('rep@test.com', '123', 'customerRepresentative');
+
+INSERT INTO
+    Login (Username, Password, Role)
+VALUES
+    ('customer@test.com', '123', 'customer');
