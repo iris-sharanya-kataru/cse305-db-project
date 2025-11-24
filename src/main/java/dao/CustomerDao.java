@@ -140,19 +140,35 @@ public class CustomerDao {
 	}
 
 
-	public int getCustomerID(String emailaddress) {
-		/*
-		 * This method returns the Customer's ID based on the provided email address
-		 * The students code to fetch data from the database will be written here
-		 * username, which is the email address of the customer, who's ID has to be returned, is given as method parameter
-		 * The Customer's ID(accountNo) is required to be returned as a String
-		 */
+    public int getCustomerID(String emailAddress) {
+        /*
+         * This method returns the Customer's ID based on the provided email address
+         * The students code to fetch data from the database will be written here
+         * username, which is the email address of the customer, who's ID has to be returned, is given as method parameter
+         * The Customer's ID(accountNo) is required to be returned as a String
+         */
 
-		return 111;
-	}
+        String sql = "SELECT AccountNo FROM Customer WHERE Email = ?";
+
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, emailAddress);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt("AccountNo");
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return -1;  // Not found
+    }
 
 
-	public String addCustomer(Customer customer) {
+    public String addCustomer(Customer customer) {
 
 		/*
 		 * All the values of the add customer form are encapsulated in the customer object.

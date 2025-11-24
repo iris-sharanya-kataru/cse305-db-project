@@ -509,6 +509,29 @@ VALUES
         9
     );
 
+INSERT INTO Person (
+    Id, FirstName, LastName, Address, City, State, ZipCode
+) VALUES (
+    4,
+    'Test',
+    'Customer',
+    '1 Test Street',
+    'Stony Brook',
+    'New York',
+    11790
+);
+
+INSERT INTO Customer (
+    Id, AccountNo, CreditCardNo, Email, CreationDate, Rating
+) VALUES (
+    4,
+    1004,
+    '9999888877776666',
+    'customer@test.com',
+    '2025-01-01 00:00:00',
+    5
+);
+
 -- CUSTOMER PREFERENCES
 INSERT INTO
     CustomerPreferences (AccountNo, Preference)
