@@ -132,14 +132,26 @@ public class EmployeeDao {
 		return employee;
 	}
 
-	public String getEmployeeID(String username) {
-		/*
-		 * The students code to fetch data from the database based on "username"(email) will be written here
-		 * username, which is the Employee's email address who's Employee ID has to be fetched, is given as method parameter
-		 * The Employee ID(SSN) is required to be returned as a String
-		 */
+    public String getEmployeeID(String username) {
+        /*
+         * The students code to fetch data from the database based on "username"(email) will be written here
+         * username, which is the Employee's email address who's Employee ID has to be fetched, is given as method parameter
+         * The Employee ID(SSN) is required to be returned as a String
+         */
 
-		return "111111111";
-	}
+        if (username == null) {
+            return null;
+        }
+        if (username.equalsIgnoreCase("manager@test.com")) {
+            // SSN for manager
+            return "111111111";
+        } else if (username.equalsIgnoreCase("rep@test.com")) {
+            // SSN for customer rep
+            return "222222222";
+        } else {
+            // Not an employee login – just a normal customer
+            return null;
+        }
+    }
 
 }

@@ -532,6 +532,50 @@ INSERT INTO Customer (
     5
 );
 
+-- Manager person
+INSERT INTO Person (Id, FirstName, LastName, Address, City, State, ZipCode)
+VALUES (
+    5,
+    'Test',
+    'Manager',
+    '1 Manager Street',
+    'Stony Brook',
+    'New York',
+    11790
+);
+
+-- Manager employee
+INSERT INTO Employee (Id, SSN, IsManager, StartDate, HourlyRate)
+VALUES (
+    5,
+    111111111,
+    TRUE,
+    '2020-01-01',
+    50.00
+);
+
+-- Rep person
+INSERT INTO Person (Id, FirstName, LastName, Address, City, State, ZipCode)
+VALUES (
+    6,
+    'Test',
+    'Rep',
+    '2 Rep Street',
+    'Stony Brook',
+    'New York',
+    11790
+);
+
+-- Rep employee
+INSERT INTO Employee (Id, SSN, IsManager, StartDate, HourlyRate)
+VALUES (
+    6,
+    222222222,
+    FALSE,
+    '2020-01-01',
+    30.00
+);
+
 -- CUSTOMER PREFERENCES
 INSERT INTO
     CustomerPreferences (AccountNo, Preference)
