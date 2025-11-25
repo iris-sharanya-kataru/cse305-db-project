@@ -219,6 +219,175 @@ INSERT INTO
 VALUES
     ('AM', 1337, 33, '0000001', 0, 90);
 
+-- Mock data flights for delay testing
+INSERT INTO
+    Flight (
+        AirlineID,
+        FlightNo,
+        NoOfSeats,
+        DaysOperating,
+        MinLengthOfStay,
+        MaxLengthOfStay
+    )
+VALUES
+    ('AA', 100, 180, '1111111', 0, 30);
+
+INSERT INTO
+    Flight (
+        AirlineID,
+        FlightNo,
+        NoOfSeats,
+        DaysOperating,
+        MinLengthOfStay,
+        MaxLengthOfStay
+    )
+VALUES
+    ('AA', 101, 180, '1111111', 0, 30);
+
+INSERT INTO
+    Flight (
+        AirlineID,
+        FlightNo,
+        NoOfSeats,
+        DaysOperating,
+        MinLengthOfStay,
+        MaxLengthOfStay
+    )
+VALUES
+    ('DL', 200, 200, '1111111', 0, 45);
+
+INSERT INTO
+    Flight (
+        AirlineID,
+        FlightNo,
+        NoOfSeats,
+        DaysOperating,
+        MinLengthOfStay,
+        MaxLengthOfStay
+    )
+VALUES
+    ('DL', 201, 200, '1111111', 0, 45);
+
+INSERT INTO
+    Flight (
+        AirlineID,
+        FlightNo,
+        NoOfSeats,
+        DaysOperating,
+        MinLengthOfStay,
+        MaxLengthOfStay
+    )
+VALUES
+    ('UA', 150, 190, '1111111', 0, 60);
+
+INSERT INTO
+    Flight (
+        AirlineID,
+        FlightNo,
+        NoOfSeats,
+        DaysOperating,
+        MinLengthOfStay,
+        MaxLengthOfStay
+    )
+VALUES
+    ('UA', 151, 190, '1111111', 0, 60);
+
+INSERT INTO
+    Flight (
+        AirlineID,
+        FlightNo,
+        NoOfSeats,
+        DaysOperating,
+        MinLengthOfStay,
+        MaxLengthOfStay
+    )
+VALUES
+    ('BA', 250, 250, '1111111', 0, 90);
+
+INSERT INTO
+    Flight (
+        AirlineID,
+        FlightNo,
+        NoOfSeats,
+        DaysOperating,
+        MinLengthOfStay,
+        MaxLengthOfStay
+    )
+VALUES
+    ('BA', 251, 250, '1111111', 0, 90);
+
+INSERT INTO
+    Flight (
+        AirlineID,
+        FlightNo,
+        NoOfSeats,
+        DaysOperating,
+        MinLengthOfStay,
+        MaxLengthOfStay
+    )
+VALUES
+    ('LH', 300, 220, '1111111', 0, 60);
+
+INSERT INTO
+    Flight (
+        AirlineID,
+        FlightNo,
+        NoOfSeats,
+        DaysOperating,
+        MinLengthOfStay,
+        MaxLengthOfStay
+    )
+VALUES
+    ('JB', 400, 160, '1111111', 0, 45);
+
+INSERT INTO
+    Flight (
+        AirlineID,
+        FlightNo,
+        NoOfSeats,
+        DaysOperating,
+        MinLengthOfStay,
+        MaxLengthOfStay
+    )
+VALUES
+    ('SW', 500, 175, '1111111', 0, 30);
+
+INSERT INTO
+    Flight (
+        AirlineID,
+        FlightNo,
+        NoOfSeats,
+        DaysOperating,
+        MinLengthOfStay,
+        MaxLengthOfStay
+    )
+VALUES
+    ('AM', 600, 50, '1111111', 0, 90);
+
+INSERT INTO
+    Flight (
+        AirlineID,
+        FlightNo,
+        NoOfSeats,
+        DaysOperating,
+        MinLengthOfStay,
+        MaxLengthOfStay
+    )
+VALUES
+    ('AJ', 700, 200, '1111111', 0, 60);
+
+INSERT INTO
+    Flight (
+        AirlineID,
+        FlightNo,
+        NoOfSeats,
+        DaysOperating,
+        MinLengthOfStay,
+        MaxLengthOfStay
+    )
+VALUES
+    ('AB', 800, 150, '1111111', 0, 45);
+
 -- LEGS (Flight Segments with Stops)
 INSERT INTO
     Leg (
@@ -228,7 +397,10 @@ INSERT INTO
         DepAirportID,
         ArrAirportID,
         DepTime,
-        ArrTime
+        ArrTime,
+        ActualDepTime,
+        ActualArrTime,
+        Status
     )
 VALUES
     (
@@ -238,7 +410,10 @@ VALUES
         'LGA',
         'LAX',
         '2011-01-05 11:00:00',
-        '2011-01-05 17:00:00'
+        '2011-01-05 17:00:00',
+        '2011-01-05 11:05:00',
+        '2011-01-05 17:08:00',
+        'on-time'
     );
 
 INSERT INTO
@@ -249,7 +424,10 @@ INSERT INTO
         DepAirportID,
         ArrAirportID,
         DepTime,
-        ArrTime
+        ArrTime,
+        ActualDepTime,
+        ActualArrTime,
+        Status
     )
 VALUES
     (
@@ -259,10 +437,12 @@ VALUES
         'LAX',
         'HND',
         '2011-01-05 19:00:00',
-        '2011-01-06 07:30:00'
+        '2011-01-06 07:30:00',
+        '2011-01-05 19:10:00',
+        '2011-01-06 07:42:00',
+        'on-time'
     );
 
--- Note: The third stop appears to be the final destination (Tokyo), no further leg
 INSERT INTO
     Leg (
         AirlineID,
@@ -271,7 +451,10 @@ INSERT INTO
         DepAirportID,
         ArrAirportID,
         DepTime,
-        ArrTime
+        ArrTime,
+        ActualDepTime,
+        ActualArrTime,
+        Status
     )
 VALUES
     (
@@ -281,7 +464,10 @@ VALUES
         'SFO',
         'BOS',
         '2011-01-10 14:00:00',
-        '2011-01-10 19:30:00'
+        '2011-01-10 19:30:00',
+        '2011-01-10 14:05:00',
+        '2011-01-10 19:38:00',
+        'on-time'
     );
 
 INSERT INTO
@@ -292,7 +478,10 @@ INSERT INTO
         DepAirportID,
         ArrAirportID,
         DepTime,
-        ArrTime
+        ArrTime,
+        ActualDepTime,
+        ActualArrTime,
+        Status
     )
 VALUES
     (
@@ -302,10 +491,12 @@ VALUES
         'BOS',
         'LHR',
         '2011-01-10 22:30:00',
-        '2011-01-11 05:00:00'
+        '2011-01-11 05:00:00',
+        '2011-01-10 22:35:00',
+        '2011-01-11 05:12:00',
+        'on-time'
     );
 
--- Note: The third stop appears to be the final destination (London), no further leg
 INSERT INTO
     Leg (
         AirlineID,
@@ -314,7 +505,10 @@ INSERT INTO
         DepAirportID,
         ArrAirportID,
         DepTime,
-        ArrTime
+        ArrTime,
+        ActualDepTime,
+        ActualArrTime,
+        Status
     )
 VALUES
     (
@@ -324,7 +518,393 @@ VALUES
         'JFK',
         'TNR',
         '2011-01-13 07:00:00',
-        '2011-01-14 03:00:00'
+        '2011-01-14 03:00:00',
+        '2011-01-13 07:00:00',
+        '2011-01-14 02:55:00',
+        'on-time'
+    );
+
+-- Mock delay data - Delayed flights
+INSERT INTO
+    Leg (
+        AirlineID,
+        FlightNo,
+        LegNo,
+        DepAirportID,
+        ArrAirportID,
+        DepTime,
+        ArrTime,
+        ActualDepTime,
+        ActualArrTime,
+        Status
+    )
+VALUES
+    (
+        'AA',
+        100,
+        1,
+        'JFK',
+        'LAX',
+        '2025-11-24 08:00:00',
+        '2025-11-24 11:30:00',
+        '2025-11-24 08:45:00',
+        '2025-11-24 12:20:00',
+        'delayed'
+    );
+
+INSERT INTO
+    Leg (
+        AirlineID,
+        FlightNo,
+        LegNo,
+        DepAirportID,
+        ArrAirportID,
+        DepTime,
+        ArrTime,
+        ActualDepTime,
+        ActualArrTime,
+        Status
+    )
+VALUES
+    (
+        'DL',
+        200,
+        1,
+        'ATL',
+        'ORD',
+        '2025-11-24 09:00:00',
+        '2025-11-24 10:45:00',
+        '2025-11-24 09:30:00',
+        '2025-11-24 11:20:00',
+        'delayed'
+    );
+
+INSERT INTO
+    Leg (
+        AirlineID,
+        FlightNo,
+        LegNo,
+        DepAirportID,
+        ArrAirportID,
+        DepTime,
+        ArrTime,
+        ActualDepTime,
+        ActualArrTime,
+        Status
+    )
+VALUES
+    (
+        'UA',
+        150,
+        1,
+        'SFO',
+        'JFK',
+        '2025-11-24 10:00:00',
+        '2025-11-24 18:30:00',
+        '2025-11-24 11:00:00',
+        '2025-11-24 19:35:00',
+        'delayed'
+    );
+
+INSERT INTO
+    Leg (
+        AirlineID,
+        FlightNo,
+        LegNo,
+        DepAirportID,
+        ArrAirportID,
+        DepTime,
+        ArrTime,
+        ActualDepTime,
+        ActualArrTime,
+        Status
+    )
+VALUES
+    (
+        'BA',
+        250,
+        1,
+        'LHR',
+        'JFK',
+        '2025-11-24 12:00:00',
+        '2025-11-24 15:00:00',
+        '2025-11-24 12:25:00',
+        '2025-11-24 15:28:00',
+        'delayed'
+    );
+
+INSERT INTO
+    Leg (
+        AirlineID,
+        FlightNo,
+        LegNo,
+        DepAirportID,
+        ArrAirportID,
+        DepTime,
+        ArrTime,
+        ActualDepTime,
+        ActualArrTime,
+        Status
+    )
+VALUES
+    (
+        'LH',
+        300,
+        1,
+        'TXL',
+        'LHR',
+        '2025-11-24 14:00:00',
+        '2025-11-24 15:30:00',
+        '2025-11-24 14:40:00',
+        '2025-11-24 16:15:00',
+        'delayed'
+    );
+
+-- Mock on-time flights
+INSERT INTO
+    Leg (
+        AirlineID,
+        FlightNo,
+        LegNo,
+        DepAirportID,
+        ArrAirportID,
+        DepTime,
+        ArrTime,
+        ActualDepTime,
+        ActualArrTime,
+        Status
+    )
+VALUES
+    (
+        'JB',
+        400,
+        1,
+        'BOS',
+        'LAX',
+        '2025-11-24 07:00:00',
+        '2025-11-24 10:30:00',
+        '2025-11-24 07:05:00',
+        '2025-11-24 10:38:00',
+        'on-time'
+    );
+
+INSERT INTO
+    Leg (
+        AirlineID,
+        FlightNo,
+        LegNo,
+        DepAirportID,
+        ArrAirportID,
+        DepTime,
+        ArrTime,
+        ActualDepTime,
+        ActualArrTime,
+        Status
+    )
+VALUES
+    (
+        'SW',
+        500,
+        1,
+        'ORD',
+        'LAX',
+        '2025-11-24 11:00:00',
+        '2025-11-24 13:45:00',
+        '2025-11-24 11:10:00',
+        '2025-11-24 13:57:00',
+        'on-time'
+    );
+
+INSERT INTO
+    Leg (
+        AirlineID,
+        FlightNo,
+        LegNo,
+        DepAirportID,
+        ArrAirportID,
+        DepTime,
+        ArrTime,
+        ActualDepTime,
+        ActualArrTime,
+        Status
+    )
+VALUES
+    (
+        'AM',
+        600,
+        1,
+        'TNR',
+        'JFK',
+        '2025-11-24 15:00:00',
+        '2025-11-24 23:00:00',
+        '2025-11-24 15:00:00',
+        '2025-11-24 22:55:00',
+        'on-time'
+    );
+
+INSERT INTO
+    Leg (
+        AirlineID,
+        FlightNo,
+        LegNo,
+        DepAirportID,
+        ArrAirportID,
+        DepTime,
+        ArrTime,
+        ActualDepTime,
+        ActualArrTime,
+        Status
+    )
+VALUES
+    (
+        'AJ',
+        700,
+        1,
+        'HND',
+        'LAX',
+        '2025-11-24 16:00:00',
+        '2025-11-24 10:00:00',
+        '2025-11-24 16:03:00',
+        '2025-11-24 10:07:00',
+        'on-time'
+    );
+
+-- Mock cancelled flight
+INSERT INTO
+    Leg (
+        AirlineID,
+        FlightNo,
+        LegNo,
+        DepAirportID,
+        ArrAirportID,
+        DepTime,
+        ArrTime,
+        ActualDepTime,
+        ActualArrTime,
+        Status
+    )
+VALUES
+    (
+        'AB',
+        800,
+        1,
+        'TXL',
+        'LHR',
+        '2025-11-24 18:00:00',
+        '2025-11-24 19:30:00',
+        NULL,
+        NULL,
+        'cancelled'
+    );
+
+-- Mock departed flights
+INSERT INTO
+    Leg (
+        AirlineID,
+        FlightNo,
+        LegNo,
+        DepAirportID,
+        ArrAirportID,
+        DepTime,
+        ArrTime,
+        ActualDepTime,
+        ActualArrTime,
+        Status
+    )
+VALUES
+    (
+        'AA',
+        101,
+        1,
+        'LGA',
+        'ORD',
+        '2025-11-24 19:00:00',
+        '2025-11-24 21:00:00',
+        '2025-11-24 19:05:00',
+        NULL,
+        'departed'
+    );
+
+INSERT INTO
+    Leg (
+        AirlineID,
+        FlightNo,
+        LegNo,
+        DepAirportID,
+        ArrAirportID,
+        DepTime,
+        ArrTime,
+        ActualDepTime,
+        ActualArrTime,
+        Status
+    )
+VALUES
+    (
+        'DL',
+        201,
+        1,
+        'ATL',
+        'LAX',
+        '2025-11-24 20:00:00',
+        '2025-11-24 22:30:00',
+        '2025-11-24 20:08:00',
+        NULL,
+        'departed'
+    );
+
+-- Mock arrived flights
+INSERT INTO
+    Leg (
+        AirlineID,
+        FlightNo,
+        LegNo,
+        DepAirportID,
+        ArrAirportID,
+        DepTime,
+        ArrTime,
+        ActualDepTime,
+        ActualArrTime,
+        Status
+    )
+VALUES
+    (
+        'UA',
+        151,
+        1,
+        'SFO',
+        'BOS',
+        '2025-11-24 06:00:00',
+        '2025-11-24 14:30:00',
+        '2025-11-24 06:05:00',
+        '2025-11-24 14:40:00',
+        'arrived'
+    );
+
+INSERT INTO
+    Leg (
+        AirlineID,
+        FlightNo,
+        LegNo,
+        DepAirportID,
+        ArrAirportID,
+        DepTime,
+        ArrTime,
+        ActualDepTime,
+        ActualArrTime,
+        Status
+    )
+VALUES
+    (
+        'BA',
+        251,
+        1,
+        'LHR',
+        'BOS',
+        '2025-11-24 08:00:00',
+        '2025-11-24 11:00:00',
+        '2025-11-24 08:00:00',
+        '2025-11-24 11:00:00',
+        'arrived'
     );
 
 -- Note: The second stop is the final destination, deptTime seems incorrect in demo data
@@ -739,6 +1319,7 @@ VALUES
     );
 
 -- LOGIN DATA
+-- Employee logins
 INSERT INTO
     Login (Username, Password, Role)
 VALUES
@@ -748,6 +1329,22 @@ INSERT INTO
     Login (Username, Password, Role)
 VALUES
     ('rep@test.com', '123', 'customerRepresentative');
+
+-- Customer logins
+INSERT INTO
+    Login (Username, Password, Role)
+VALUES
+    ('awesomejane@ftw.com', '123', 'customer');
+
+INSERT INTO
+    Login (Username, Password, Role)
+VALUES
+    ('jdoe@woot.com', '123', 'customer');
+
+INSERT INTO
+    Login (Username, Password, Role)
+VALUES
+    ('rickroller@rolld.com', '123', 'customer');
 
 INSERT INTO
     Login (Username, Password, Role)

@@ -45,14 +45,18 @@ CREATE TABLE Leg (
     LegNo INTEGER NOT NULL,
     DepAirportID CHAR(3) NOT NULL,
     ArrAirportID CHAR(3) NOT NULL,
-    ArrTime DATETIME NOT NULL,
     DepTime DATETIME NOT NULL,
+    ArrTime DATETIME NOT NULL,
+    ActualDepTime DATETIME,
+    ActualArrTime DATETIME,
+    Status VARCHAR(20) DEFAULT 'scheduled',
     PRIMARY KEY (AirlineID, FlightNo, LegNo),
     UNIQUE(AirlineID, FlightNo, DepAirportID),
     FOREIGN KEY (AirlineID, FlightNo) REFERENCES Flight(AirlineID, FlightNo),
     FOREIGN KEY (DepAirportID) REFERENCES Airport(Id),
     FOREIGN KEY (ArrAirportID) REFERENCES Airport(Id),
-    CHECK (LegNo > 0)
+    CHECK (LegNo > 0),
+    CHECK (Status IN ('scheduled', 'on-time', 'delayed', 'cancelled', 'departed', 'arrived'))
 );
 
 CREATE TABLE Fare (
