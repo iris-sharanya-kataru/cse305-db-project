@@ -104,6 +104,7 @@ CREATE TABLE CustomerPreferences(
 CREATE TABLE Employee (
     Id INTEGER NOT NULL,
     SSN INTEGER,
+    Email VARCHAR(50),
     IsManager BOOLEAN NOT NULL,
     StartDate DATE NOT NULL,
     HourlyRate NUMERIC(10, 2) NOT NULL,
@@ -167,6 +168,7 @@ CREATE TABLE Auctions (
     Class VARCHAR(20),
     Date DATETIME,
     NYOP NUMERIC(10, 2) NOT NULL,
+    Accepted BOOLEAN DEFAULT FALSE,
     PRIMARY KEY (AccountNo, AirlineID, FlightNo, Class, Date),
     FOREIGN KEY (AccountNo) REFERENCES Customer(AccountNo),
     FOREIGN KEY (AirlineID, FlightNo) REFERENCES Flight(AirlineID, FlightNo),

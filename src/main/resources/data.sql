@@ -545,10 +545,11 @@ VALUES (
 );
 
 -- Manager employee
-INSERT INTO Employee (Id, SSN, IsManager, StartDate, HourlyRate)
+INSERT INTO Employee (Id, SSN, Email, IsManager, StartDate, HourlyRate)
 VALUES (
     5,
     111111111,
+    'manager@test.com',
     TRUE,
     '2020-01-01',
     50.00
@@ -567,10 +568,11 @@ VALUES (
 );
 
 -- Rep employee
-INSERT INTO Employee (Id, SSN, IsManager, StartDate, HourlyRate)
+INSERT INTO Employee (Id, SSN, Email, IsManager, StartDate, HourlyRate)
 VALUES (
     6,
     222222222,
+    'rep@test.com',
     FALSE,
     '2020-01-01',
     30.00

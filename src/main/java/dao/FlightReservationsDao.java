@@ -138,7 +138,7 @@ public class FlightReservationsDao {
                                 "FROM Reservation r " +
                                 "JOIN Includes i ON r.ResrNo = i.ResrNo " +
                                 "JOIN Leg l      ON i.AirlineID = l.AirlineID AND i.FlightNo = l.FlightNo AND i.LegNo = l.LegNo " +
-                                "JOIN Airport a  ON l.ArrAirportID = a.AirportID " +
+                                "JOIN Airport a  ON l.ArrAirportID = a.Id " +
                                 "WHERE a.City LIKE ? " +
                                 "GROUP BY r.ResrNo";
 
