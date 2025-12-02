@@ -11,50 +11,74 @@
 
 <html>
 <head>
-	<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
-	<meta name="viewport" content="width:device-width, initial-scale=1">
-	<link href="webjars/bootstrap/4.1.3/css/bootstrap.min.css" rel="stylesheet" />
-	<title>Most Active Flights</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+    <meta name="viewport" content="width:device-width, initial-scale=1">
+    <link href="webjars/bootstrap/4.1.3/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css">
+
+    <title>Most Active Flights</title>
 </head>
 <body>
 
-	<h1>The Most Active Flights are:</h1>
-	<div class="container">
-	<c:if test="${empty items}">
-		<h3>Items not found!</h3> 
-	</c:if>
-	<c:if test="${not empty items}">
-		<table class="table table-striped">
-		  <thead>
-		    <tr>
-		      <th>Airline ID</th>
-		      <th>Flight Number</th>
-		      <th>Number of Reservations</th>
-		    </tr>
-		  </thead>
-		  <tbody>
-		     <c:forEach items="${items}" var="cd">
-		       <tr>
-		         <td>${cd.getAirlineID()}</td>
-		         <td>${cd.getFlightNo()}</td>		         
-		         <td>${cd.getNumReservations()}</td>
-		         <td></td>
-		       </tr>
-		     </c:forEach>
-		  </tbody>
-		</table>
-	</c:if>
-	</div>
-	
-	<div class="container pt-1">
-		<form action="home.jsp">
-			<input type="submit" value="Home" class="btn btn-success"/>
-		</form>
-	</div>
+<div class="app-shell">
 
-	
-	<script src="webjars/jquery/3.3.1-1/jquery.min.js"></script>
-	<script src="webjars/bootstrap/4.1.3/js/bootstrap.min.js"></script>
-	
+    <!-- Page heading -->
+    <h1 class="page-title" style="text-align:center; margin-top: 1.5rem;">
+        The Most Active Flights are:
+    </h1>
+
+    <div class="app-container">
+        <div class="container">
+
+            <div class="card" style="margin-top: 1rem;">
+                <div class="card-body">
+
+                    <c:if test="${empty items}">
+                        <h3>Items not found!</h3>
+                    </c:if>
+
+                    <c:if test="${not empty items}">
+                        <div class="table-wrapper">
+                            <table class="table table-striped">
+                              <thead>
+                                <tr>
+                                  <th>Airline ID</th>
+                                  <th>Flight Number</th>
+                                  <th>Number of Reservations</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                 <c:forEach items="${items}" var="cd">
+                                   <tr>
+                                     <td>${cd.getAirlineID()}</td>
+                                     <td>${cd.getFlightNo()}</td>
+                                     <td>${cd.getNumReservations()}</td>
+                                     <td></td>
+                                   </tr>
+                                 </c:forEach>
+                              </tbody>
+                            </table>
+                        </div>
+                    </c:if>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="app-container" style="margin-top: 0.75rem;">
+        <div class="container pt-1" style="text-align:center;">
+            <form action="home.jsp">
+                <input type="submit" value="Home" class="btn btn-primary"/>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+<script src="webjars/jquery/3.3.1-1/jquery.min.js"></script>
+<script src="webjars/bootstrap/4.1.3/js/bootstrap.min.js"></script>
+
 </body>
 </html>
