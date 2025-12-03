@@ -1,7 +1,6 @@
 package dao;
 
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.ArrayList;
@@ -16,14 +15,13 @@ public class SalesReportDao {
         List<SalesReport> sales = new ArrayList<SalesReport>();
 
         try {
-            Connection conn = DriverManager.getConnection(
-                    "jdbc:mysql://localhost:3306/cse305", "root", "Password!");
+            Connection conn = DBConnection.getConnection();
 
             String sql = "SELECT r.ResrNo, r.ResrDate, r.TotalFare, r.BookingFee, " +
                     "r.RepSSN, p.FirstName, p.LastName " +
                     "FROM Reservation r " +
-                    "JOIN Employee e ON r.RepSSN = e.SSN " +
-                    "JOIN Person p ON e.Id = p.Id " +
+                    "LEFT JOIN Employee e ON r.RepSSN = e.SSN " +
+                    "LEFT JOIN Person p ON e.Id = p.Id " +
                     "WHERE MONTH(r.ResrDate) = ? AND YEAR(r.ResrDate) = ?";
 
             PreparedStatement ps = conn.prepareStatement(sql);
@@ -39,9 +37,13 @@ public class SalesReportDao {
                 sale.setResrDate(rs.getString("ResrDate"));
                 sale.setTotalFare(rs.getDouble("TotalFare"));
                 sale.setBookingFee(rs.getDouble("BookingFee"));
-                sale.setRepSSN(rs.getString("RepSSN"));
-                sale.setFirstName(rs.getString("FirstName"));
-                sale.setLastName(rs.getString("LastName"));
+
+                // Handle NULL RepSSN
+                Object repSSN = rs.getObject("RepSSN");
+                sale.setRepSSN(repSSN != null ? repSSN.toString() : "N/A");
+
+                sale.setFirstName(rs.getString("FirstName") != null ? rs.getString("FirstName") : "N/A");
+                sale.setLastName(rs.getString("LastName") != null ? rs.getString("LastName") : "N/A");
 
                 sales.add(sale);
             }

@@ -1,7 +1,6 @@
 package dao;
 
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.ArrayList;
@@ -16,8 +15,7 @@ public class AuctionsDao {
         List<Auctions> auctions = new ArrayList<Auctions>();
 
         try {
-            Connection conn = DriverManager.getConnection(
-                    "jdbc:mysql://localhost:3306/cse305", "root", "Password!");
+            Connection conn = DBConnection.getConnection();
 
             String sql = "SELECT * FROM Auctions " +
                     "WHERE AirlineID = ? AND FlightNo = ? AND Class = ? " +
@@ -62,8 +60,7 @@ public class AuctionsDao {
         List<Auctions> auctions = new ArrayList<Auctions>();
 
         try {
-            Connection conn = DriverManager.getConnection(
-                    "jdbc:mysql://localhost:3306/cse305", "root", "Password!");
+            Connection conn = DBConnection.getConnection();
 
             String sql = "SELECT * FROM Auctions " +
                     "WHERE AirlineID = ? AND FlightNo = ? AND Class = ? " +

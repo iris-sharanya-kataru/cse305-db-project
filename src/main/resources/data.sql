@@ -1299,6 +1299,7 @@ VALUES
     (333, 3, 1003, '1A', 'First', 'Sushi');
 
 -- AUCTIONS
+-- Bid 1: John Doe's initial bid on AA 111 Economy (not accepted)
 INSERT INTO
     Auctions (
         AccountNo,
@@ -1306,7 +1307,8 @@ INSERT INTO
         FlightNo,
         Class,
         Date,
-        NYOP
+        NYOP,
+        Accepted
     )
 VALUES
     (
@@ -1315,7 +1317,228 @@ VALUES
         111,
         'Economy',
         '2011-01-05 00:00:00',
-        400.00
+        400.00,
+        FALSE
+    );
+
+-- Bid 2: John Doe's second bid on AA 111 Economy (higher bid, not accepted)
+INSERT INTO
+    Auctions (
+        AccountNo,
+        AirlineID,
+        FlightNo,
+        Class,
+        Date,
+        NYOP,
+        Accepted
+    )
+VALUES
+    (
+        1002,
+        'AA',
+        111,
+        'Economy',
+        '2011-01-05 10:30:00',
+        450.00,
+        FALSE
+    );
+
+-- Bid 3: John Doe's third bid on AA 111 Economy (accepted)
+INSERT INTO
+    Auctions (
+        AccountNo,
+        AirlineID,
+        FlightNo,
+        Class,
+        Date,
+        NYOP,
+        Accepted
+    )
+VALUES
+    (
+        1002,
+        'AA',
+        111,
+        'Economy',
+        '2011-01-05 14:00:00',
+        500.00,
+        TRUE
+    );
+
+-- Bid 4: Jane Smith bid on JB 111 Business class
+INSERT INTO
+    Auctions (
+        AccountNo,
+        AirlineID,
+        FlightNo,
+        Class,
+        Date,
+        NYOP,
+        Accepted
+    )
+VALUES
+    (
+        1001,
+        'JB',
+        111,
+        'Business',
+        '2011-01-08 09:00:00',
+        800.00,
+        FALSE
+    );
+
+-- Bid 5: Jane Smith higher bid on JB 111 Business class (accepted)
+INSERT INTO
+    Auctions (
+        AccountNo,
+        AirlineID,
+        FlightNo,
+        Class,
+        Date,
+        NYOP,
+        Accepted
+    )
+VALUES
+    (
+        1001,
+        'JB',
+        111,
+        'Business',
+        '2011-01-08 15:30:00',
+        950.00,
+        TRUE
+    );
+
+-- Bid 6: Rick Astley bid on AM 1337 First class
+INSERT INTO
+    Auctions (
+        AccountNo,
+        AirlineID,
+        FlightNo,
+        Class,
+        Date,
+        NYOP,
+        Accepted
+    )
+VALUES
+    (
+        1003,
+        'AM',
+        1337,
+        'First',
+        '2011-01-06 12:00:00',
+        2500.00,
+        FALSE
+    );
+
+-- Bid 7: Rick Astley higher bid on AM 1337 First class (accepted)
+INSERT INTO
+    Auctions (
+        AccountNo,
+        AirlineID,
+        FlightNo,
+        Class,
+        Date,
+        NYOP,
+        Accepted
+    )
+VALUES
+    (
+        1003,
+        'AM',
+        1337,
+        'First',
+        '2011-01-06 16:45:00',
+        3000.00,
+        TRUE
+    );
+
+-- Bid 8: Test customer bid on AA 100 Economy
+INSERT INTO
+    Auctions (
+        AccountNo,
+        AirlineID,
+        FlightNo,
+        Class,
+        Date,
+        NYOP,
+        Accepted
+    )
+VALUES
+    (
+        1004,
+        'AA',
+        100,
+        'Economy',
+        '2025-12-01 10:00:00',
+        350.00,
+        FALSE
+    );
+
+-- Bid 9: Test customer higher bid on AA 100 Economy
+INSERT INTO
+    Auctions (
+        AccountNo,
+        AirlineID,
+        FlightNo,
+        Class,
+        Date,
+        NYOP,
+        Accepted
+    )
+VALUES
+    (
+        1004,
+        'AA',
+        100,
+        'Economy',
+        '2025-12-01 14:30:00',
+        425.00,
+        FALSE
+    );
+
+-- Bid 10: Recent bid by Jane on DL 200 Business (for current testing)
+INSERT INTO
+    Auctions (
+        AccountNo,
+        AirlineID,
+        FlightNo,
+        Class,
+        Date,
+        NYOP,
+        Accepted
+    )
+VALUES
+    (
+        1001,
+        'DL',
+        200,
+        'Business',
+        '2025-12-02 11:15:00',
+        750.00,
+        FALSE
+    );
+
+-- Bid 11: Latest bid by Jane on DL 200 Business (accepted)
+INSERT INTO
+    Auctions (
+        AccountNo,
+        AirlineID,
+        FlightNo,
+        Class,
+        Date,
+        NYOP,
+        Accepted
+    )
+VALUES
+    (
+        1001,
+        'DL',
+        200,
+        'Business',
+        '2025-12-02 16:45:00',
+        850.00,
+        TRUE
     );
 
 -- LOGIN DATA
