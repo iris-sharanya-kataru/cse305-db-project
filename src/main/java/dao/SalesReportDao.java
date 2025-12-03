@@ -1,41 +1,59 @@
 package dao;
 
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.List;
 
 import model.SalesReport;
 
 public class SalesReportDao {
-	
-	public List<SalesReport> getSalesReport(String month, String year) {
-		
-		/*
-		 * The students code to fetch data from the database will be written here
-		 * Query to get sales report for a particular month must be implemented using month and year passed
-		 */
-		
-		
-		List<SalesReport> sales = new ArrayList<SalesReport>();
-			
-		/*Sample data begins*/
-		for (int i = 0; i < 4; i++) {
-			SalesReport sale = new SalesReport();
-			
-			sale.setResrNo(1);
-			sale.setResrDate("2011-01-01");
-			sale.setTotalFare(100);
-			sale.setBookingFee(10.1);
-			sale.setRepSSN("631891987");
-			sale.setFirstName("John");
-			sale.setLastName("LastName");
-				
-			sales.add(sale);
-				
-		}
-		/*Sample data ends*/
-						
-		return sales;
-		
-	}
 
+    public List<SalesReport> getSalesReport(String month, String year) {
+
+        List<SalesReport> sales = new ArrayList<SalesReport>();
+
+        try {
+            Connection conn = DriverManager.getConnection(
+                    "jdbc:mysql://localhost:3306/cse305", "root", "Password!");
+
+            String sql = "SELECT r.ResrNo, r.ResrDate, r.TotalFare, r.BookingFee, " +
+                    "r.RepSSN, p.FirstName, p.LastName " +
+                    "FROM Reservation r " +
+                    "JOIN Employee e ON r.RepSSN = e.SSN " +
+                    "JOIN Person p ON e.Id = p.Id " +
+                    "WHERE MONTH(r.ResrDate) = ? AND YEAR(r.ResrDate) = ?";
+
+            PreparedStatement ps = conn.prepareStatement(sql);
+            ps.setInt(1, Integer.parseInt(month));
+            ps.setInt(2, Integer.parseInt(year));
+
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+                SalesReport sale = new SalesReport();
+
+                sale.setResrNo(rs.getInt("ResrNo"));
+                sale.setResrDate(rs.getString("ResrDate"));
+                sale.setTotalFare(rs.getDouble("TotalFare"));
+                sale.setBookingFee(rs.getDouble("BookingFee"));
+                sale.setRepSSN(rs.getString("RepSSN"));
+                sale.setFirstName(rs.getString("FirstName"));
+                sale.setLastName(rs.getString("LastName"));
+
+                sales.add(sale);
+            }
+
+            rs.close();
+            ps.close();
+            conn.close();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return sales;
+    }
 }

@@ -41,8 +41,16 @@ public class GetReverseAuctionsController extends HttpServlet {
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
 		int AccountNo = Integer.parseInt((String)request.getSession(false).getAttribute("customerID")); 
-		String AirlineID = request.getParameter("airlineID"); 
-		int FlightNo = Integer.parseInt((String)request.getParameter("flightNo")); 
+		String AirlineID = request.getParameter("airlineID");
+        String flightStr = request.getParameter("flightNo");
+
+        if (flightStr == null || flightStr.trim().isEmpty()) {
+            request.setAttribute("error", "Flight number is required");
+            request.getRequestDispatcher("showReverseAuctions.jsp").forward(request, response);
+            return;
+        }
+
+        int FlightNo = Integer.parseInt(flightStr);
 		String SeatClass = request.getParameter("seatClass"); 
 		
 		AuctionsDao aucDao = new AuctionsDao();
