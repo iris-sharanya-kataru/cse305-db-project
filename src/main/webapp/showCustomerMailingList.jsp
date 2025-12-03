@@ -10,65 +10,81 @@
 
 
 <!--
-	This is the Customer Mailing List page
-	This page displays the data for each Customer object in the ArrayList from the getCustomers method in dao.CustomerDao class
-	The details are fetched using the "customers" field from the request object
+    This is the Customer Mailing List page
+    This page displays the data for each Customer object in the ArrayList from the getCustomers method in dao.CustomerDao class
+    The details are fetched using the "customers" field from the request object
 -->
-
 
 <html>
 <head>
-	<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
-	<meta name="viewport" content="width:device-width, initial-scale=1">
-	<link href="webjars/bootstrap/4.1.3/css/bootstrap.min.css" rel="stylesheet" />
-	<title>Customer Mailing List</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+    <meta name="viewport" content="width:device-width, initial-scale=1">
+    <link href="webjars/bootstrap/4.1.3/css/bootstrap.min.css" rel="stylesheet" />
+    <title>Customer Mailing List</title>
 </head>
-<body class="container"><br>
-	<h1>Customer Mailing List:</h1>
-	<br/>
-	<div class="container">
-	<h3>The Customer Details are:</h3>
-	<c:if test="${empty customers}">
-		<h3> Customer details not found! <h3/> 
-	</c:if>
-	<c:if test="${not empty customers}">
-		<table class="table table-striped">
-		  <thead>
-		    <tr>
-		      <th>First Name</th>
-		      <th>Last Name</th>
-		      <th>Address</th>
-		      <th>City</th>
-		      <th>State</th>
-		      <th>Zip Code</th>
-			  <th>Email</th>
-		    </tr>
-		  </thead>
-		  <tbody>
-		     <c:forEach items="${customers}" var="cd">
-		       <tr>
-		         <td>${cd.firstName}</td>
-		         <td>${cd.lastName}</td>
-		         <td>${cd.address}</td>
-		         <td>${cd.city}</td>
-		         <td>${cd.state}</td>
-		         <td>${cd.zipCode}</td>
-		         <td>${cd.email}</td>
-		       </tr>
-		     </c:forEach>
-		  </tbody>
-		</table>
-	</c:if>
-	</div>
-	<div class="container pt-1">
-		<form action="home.jsp">
-			<input type="submit" value="Home" class="btn btn-success"/>
-		</form>
-	</div>
 
-	
-	<script src="webjars/jquery/3.3.1-1/jquery.min.js"></script>
-	<script src="webjars/bootstrap/4.1.3/js/bootstrap.min.js"></script>
-	
+<body>
+
+<div class="app-shell">
+    <div class="app-container">
+
+        <h1 style="text-align:center; margin-top: 1.5rem;">Customer Mailing List:</h1>
+
+        <div class="mt-4">
+            <h3>The Customer Details are:</h3>
+
+            <c:if test="${empty customers}">
+                <h3 class="text-danger" style="text-align:center;">Customer details not found!</h3>
+            </c:if>
+
+            <c:if test="${not empty customers}">
+                <div class="card shadow-sm mt-3">
+                    <div class="card-body">
+
+                        <table class="table table-striped mb-0">
+                          <thead class="thead-light">
+                            <tr>
+                              <th>First Name</th>
+                              <th>Last Name</th>
+                              <th>Address</th>
+                              <th>City</th>
+                              <th>State</th>
+                              <th>Zip Code</th>
+                              <th>Email</th>
+                            </tr>
+                          </thead>
+
+                          <tbody>
+                             <c:forEach items="${customers}" var="cd">
+                               <tr>
+                                 <td>${cd.firstName}</td>
+                                 <td>${cd.lastName}</td>
+                                 <td>${cd.address}</td>
+                                 <td>${cd.city}</td>
+                                 <td>${cd.state}</td>
+                                 <td>${cd.zipCode}</td>
+                                 <td>${cd.email}</td>
+                               </tr>
+                             </c:forEach>
+                          </tbody>
+                        </table>
+
+                    </div>
+                </div>
+            </c:if>
+        </div>
+
+        <div class="container pt-3" style="text-align:center;">
+            <form action="home.jsp">
+                <input type="submit" value="Home" class="btn btn-primary"/>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<script src="webjars/jquery/3.3.1-1/jquery.min.js"></script>
+<script src="webjars/bootstrap/4.1.3/js/bootstrap.min.js"></script>
+
 </body>
 </html>

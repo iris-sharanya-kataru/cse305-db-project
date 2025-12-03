@@ -482,11 +482,7 @@ public class EmployeeDao {
             ps.close();
 
             // Get the SSN for the employee with this email
-            String sql =
-                    "SELECT e.SSN " +
-                            "FROM Employee e " +
-                            "JOIN Person p ON e.SSN = p.SSN " +
-                            "WHERE p.Email = ?";
+            String sql = "SELECT SSN FROM EMPLOYEE WHERE EMAIL = ?";
 
             ps = conn.prepareStatement(sql);
             ps.setString(1, username);

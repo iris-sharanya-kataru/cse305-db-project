@@ -10,79 +10,90 @@
 
 
 <!--
-	This is the Item Details page
-	This page displays the data for each item
-	The details are fetched using the "items" field from the request object
+    This is the Item Details page
+    This page displays the data for each item
+    The details are fetched using the "items" field from the request object
 -->
 
 <html>
 <head>
-	<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
-	<meta name="viewport" content="width:device-width, initial-scale=1">
-	<link href="webjars/bootstrap/4.1.3/css/bootstrap.min.css" rel="stylesheet" />
-	<title>Reservation Details</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+    <meta name="viewport" content="width:device-width, initial-scale=1">
+    <link href="webjars/bootstrap/4.1.3/css/bootstrap.min.css" rel="stylesheet" />
+    <title>Reservation Details</title>
 </head>
-<body class="container"><br>
+<body class="container pt-4">
 
-	<h1>The Flight Reservations are:</h1>
-	<div class="container">
-	<c:if test="${empty reservations}">
-		<h3> Flight Reservations not found! <h3/> 
-	</c:if>
-	<c:if test="${not empty reservations}">
-		<table class="table table-striped">
-		  <thead>
-		    <tr>
-		      <th>Reservation No</th>
-		      <th>Reservation Date</th>
-		      <th>Total Fare</th>
-		      <th>Booking Fee</th>
-		      <th>Customer Representative SSN</th>
-		      <th>Account No</th>
-		       <th></th>
-			   <th></th>
-		    </tr>
-		  </thead>
-		  <tbody>
-		     <c:forEach items="${reservations}" var="cd">
-		       <tr>
-		         <td>${cd.getResrNo()}</td>
-		         <td>${cd.getResrDate()}</td>		         
-		         <td>${cd.getTotalFare()}</td>
-		         <td>${cd.getBookingFee()}</td>
-		         <td>${cd.getRepSSN()}</td>		         
-		         <td>${cd.getAccountNo()}</td>
-		          <td>
-		         	<form method="POST" action="getItineraryForReservation">
-						<div class="form-group">
-			            	<input type="hidden" class="form-control" name="resrNo" value=${cd.getResrNo()}>
-			        	</div>
-						<input type="submit" value="Itinerary" class="btn btn-success"/>
-					</form>
-		         </td>		         
-		         <td>
-		         	<form method="POST" action="cancelReservation">
-						<div class="form-group">
-			            	<input type="hidden" class="form-control" name="resrNo" value=${cd.getResrNo()}>
-			        	</div>
-						<input type="submit" value="Cancel" class="btn btn-success"/>
-					</form>
-		         </td>	
-		       </tr>
-		     </c:forEach>
-		  </tbody>
-		</table>
-	</c:if>
-	</div>
-	<div class="container pt-1">
-		<form action="home.jsp">
-			<input type="submit" value="Home" class="btn btn-success"/>
-		</form>
-	</div>
+    <h1 class="mb-4">The Flight Reservations are:</h1>
 
-	
-	<script src="webjars/jquery/3.3.1-1/jquery.min.js"></script>
-	<script src="webjars/bootstrap/4.1.3/js/bootstrap.min.js"></script>
-	
+    <div class="container">
+
+        <c:if test="${empty reservations}">
+            <h3 class="text-danger">Flight Reservations not found!</h3>
+        </c:if>
+
+        <c:if test="${not empty reservations}">
+            <div class="card shadow-sm">
+                <div class="card-body">
+
+                    <table class="table table-striped mb-0">
+                      <thead class="thead-light">
+                        <tr>
+                          <th>Reservation No</th>
+                          <th>Reservation Date</th>
+                          <th>Total Fare</th>
+                          <th>Booking Fee</th>
+                          <th>Customer Representative SSN</th>
+                          <th>Account No</th>
+                          <th></th>
+                          <th></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                         <c:forEach items="${reservations}" var="cd">
+                           <tr>
+                             <td>${cd.getResrNo()}</td>
+                             <td>${cd.getResrDate()}</td>
+                             <td>${cd.getTotalFare()}</td>
+                             <td>${cd.getBookingFee()}</td>
+                             <td>${cd.getRepSSN()}</td>
+                             <td>${cd.getAccountNo()}</td>
+                             <td>
+                                <form method="POST" action="getItineraryForReservation">
+                                    <div class="form-group mb-0">
+                                        <input type="hidden" class="form-control" name="resrNo" value="${cd.getResrNo()}">
+                                    </div>
+                                    <input type="submit" value="Itinerary" class="btn btn-primary btn-sm mt-1"/>
+                                </form>
+                             </td>
+                             <td>
+                                <form method="POST" action="cancelReservation">
+                                    <div class="form-group mb-0">
+                                        <input type="hidden" class="form-control" name="resrNo" value="${cd.getResrNo()}">
+                                    </div>
+                                    <input type="submit" value="Cancel" class="btn btn-danger btn-sm mt-1"/>
+                                </form>
+                             </td>
+                           </tr>
+                         </c:forEach>
+                      </tbody>
+                    </table>
+
+                </div>
+            </div>
+        </c:if>
+
+    </div>
+
+    <div class="container pt-3">
+        <form action="home.jsp">
+            <input type="submit" value="Home" class="btn btn-primary"/>
+        </form>
+    </div>
+
+
+    <script src="webjars/jquery/3.3.1-1/jquery.min.js"></script>
+    <script src="webjars/bootstrap/4.1.3/js/bootstrap.min.js"></script>
+
 </body>
 </html>

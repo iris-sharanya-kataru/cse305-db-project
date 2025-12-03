@@ -10,62 +10,74 @@
 
 
 <!--
-	This is the Item Details page
-	This page displays the data for each item
-	The details are fetched using the "items" field from the request object
+    This is the Item Details page
+    This page displays the data for each item
+    The details are fetched using the "items" field from the request object
 -->
 
 <html>
 <head>
-	<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
-	<meta name="viewport" content="width:device-width, initial-scale=1">
-	<link href="webjars/bootstrap/4.1.3/css/bootstrap.min.css" rel="stylesheet" />
-	<title>Flight Details</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="webjars/bootstrap/4.1.3/css/bootstrap.min.css" rel="stylesheet" />
+    <title>Flight Details</title>
 </head>
-<body class="container"><br>
 
-	<h1>The Flights are:</h1>
-	<div class="container">
-	<c:if test="${empty flights}">
-		<h3> Flights not found! <h3/> 
-	</c:if>
-	<c:if test="${not empty flights}">
-		<table class="table table-striped">
-		  <thead>
-		    <tr>
-		      <th>Airline ID</th>
-		      <th>Flight Number</th>
-		      <th>Number of Seats</th>
-		      <th>Days Operating</th>
-		      <th>MinLengthOfStay</th>
-		      <th>MaxLengthOfStay</th>
-		    </tr>
-		  </thead>
-		  <tbody>
-		     <c:forEach items="${flights}" var="cd">
-		       <tr>
-		         <td>${cd.getAirlineID()}</td>
-		         <td>${cd.getFlightNo()}</td>		         
-		         <td>${cd.getNumOfSeats()}</td>
-		         <td>${cd.getDaysOperating()}</td>		         
-		         <td>${cd.getMinLengthOfStay()}</td>
-		         <td>${cd.getMaxLengthOfStay()}</td>
-		         <td></td>
-		       </tr>
-		     </c:forEach>
-		  </tbody>
-		</table>
-	</c:if>
-	</div>
-	<div class="container pt-1">
-		<form action="home.jsp">
-			<input type="submit" value="Home" class="btn btn-success"/>
-		</form>
-	</div>
+<body>
 
-	
-	<script src="webjars/jquery/3.3.1-1/jquery.min.js"></script>
-	<script src="webjars/bootstrap/4.1.3/js/bootstrap.min.js"></script>
-	
+<div class="app-shell">
+    <div class="app-container">
+
+        <h1 class="mt-4 text-center">Flight Details</h1>
+
+        <div class="container mt-4">
+
+            <c:if test="${empty flights}">
+                <h3>Flights not found!</h3>
+            </c:if>
+
+            <c:if test="${not empty flights}">
+                <div class="table-responsive">
+                    <table class="table table-striped table-bordered shadow-sm">
+                      <thead class="thead-light">
+                        <tr>
+                          <th>Airline ID</th>
+                          <th>Flight Number</th>
+                          <th>Number of Seats</th>
+                          <th>Days Operating</th>
+                          <th>Min Length of Stay</th>
+                          <th>Max Length of Stay</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                         <c:forEach items="${flights}" var="cd">
+                           <tr>
+                             <td>${cd.getAirlineID()}</td>
+                             <td>${cd.getFlightNo()}</td>
+                             <td>${cd.getNumOfSeats()}</td>
+                             <td>${cd.getDaysOperating()}</td>
+                             <td>${cd.getMinLengthOfStay()}</td>
+                             <td>${cd.getMaxLengthOfStay()}</td>
+                           </tr>
+                         </c:forEach>
+                      </tbody>
+                    </table>
+                </div>
+            </c:if>
+
+        </div>
+
+        <div class="container pt-3 text-center">
+            <form action="home.jsp">
+                <input type="submit" value="Home" class="btn btn-primary"/>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<script src="webjars/jquery/3.3.1-1/jquery.min.js"></script>
+<script src="webjars/bootstrap/4.1.3/js/bootstrap.min.js"></script>
+
 </body>
 </html>
